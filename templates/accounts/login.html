@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - SajiloOPD{% endblock %}
+
+{% block content %}
+<div class="form-box">
+    <h2>Login</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <!-- page the user wanted to open before login -->
+        <input type="hidden" name="next" value="{{ next }}">
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <div class="mb-3">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <button class="btn btn-primary w-100">Login</button>
+    </form>
+
+    <p class="mt-3">New patient? <a href="{% url 'patient_register' %}">Register</a></p>
+</div>
+{% endblock %}
